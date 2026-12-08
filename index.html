@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!--
+  ==========================================================================
+   DR. PRIYA BHARDWAJ — ACADEMIC PORTFOLIO
+   Structure of this file (search for the banner comments):
+     1. HEAD (SEO, social cards, structured data, theme bootstrap)
+     2. LOADER / PROGRESS / SKIP LINK / HEADER
+     3. SECTIONS  (hero → footer, each wrapped in its own <section id="...">)
+     4. FLOATING UI (FABs, lightbox, section index, toast)
+   Styling lives in style.css, behaviour + editable settings in script.js.
+   Anything marked  data-placeholder  is sample text to replace. Set
+   SITE_CONFIG.showPlaceholders = false in script.js to hide all of it.
+  ==========================================================================
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr. Priya Bhardwaj | Physiotherapist &amp; Academic Professional</title>
+  <meta name="description" content="Dr. Priya Bhardwaj, MPT (Community &amp; Preventive Health) — physiotherapist and academic professional at Parul University, Vadodara. Research in musculoskeletal and neurorehabilitation, preventive health, rehabilitation devices and innovation.">
+  <meta name="author" content="Dr. Priya Bhardwaj">
+  <meta name="theme-color" content="#0a1b2e">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Open Graph / social cards (replace the URL once the site is live) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Dr. Priya Bhardwaj | Physiotherapist &amp; Academic Professional">
+  <meta property="og:description" content="Evidence-based rehabilitation, preventive health and innovation-led physiotherapy education.">
+  <meta property="og:image" content="profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Structured data (helps search engines understand who this page is about) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dr. Priya Bhardwaj",
+    "jobTitle": "Physiotherapist & Academic Professional",
+    "honorificPrefix": "Dr.",
+    "email": "mailto:priya.bhardwajaditya@gmail.com",
+    "image": "profile.jpg",
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "Parul University", "address": "Vadodara, Gujarat, India" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Pioneer Physiotherapy College, Vadodara" },
+    "knowsLanguage": ["English", "Hindi", "Gujarati", "Rajasthani"],
+    "knowsAbout": ["Physiotherapy", "Community and Preventive Health", "Neurorehabilitation", "Musculoskeletal rehabilitation", "Ergonomics"]
+  }
+  </script>
+
+  <!-- Applies the saved theme before first paint (prevents a light/dark flash) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('pb-theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ======================= 2. LOADER / PROGRESS / SKIP LINK ======================= -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-mark"><img src="logo.png" alt="" width="72" height="72"></div>
+    <p class="loader-name">Dr. Priya Bhardwaj</p>
+    <div class="loader-bar"><span></span></div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ======================= HEADER / STICKY NAVIGATION ======================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Dr. Priya Bhardwaj — home">
+        <img src="logo.png" alt="" width="38" height="38">
+        <span class="brand-text">Dr. Priya <b>Bhardwaj</b></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="#about" data-group="about">About</a></li>
+          <li><a href="#experience" data-group="experience">Experience</a></li>
+          <li><a href="#interests" data-group="research">Research</a></li>
+          <li><a href="#awards" data-group="credentials">Credentials</a></li>
+          <li><a href="#teaching" data-group="teaching">Teaching</a></li>
+          <li><a href="#stats" data-group="impact">Impact</a></li>
+          <li><a href="#contact" data-group="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="icon-btn" id="indexBtn" type="button" aria-haspopup="dialog" aria-controls="sectionIndex" aria-label="Open all sections">
+          <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======================= 3.1 HERO ======================= -->
+    <section class="hero" id="home" data-group="about" data-title="Home" aria-labelledby="heroName">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> Parul University &middot; Vadodara, India</p>
+          <h1 id="heroName">Dr. Priya <span class="grad-text">Bhardwaj</span></h1>
+          <p class="hero-role">
+            <span class="hero-role-static">MPT (Community &amp; Preventive Health)</span>
+            <span class="hero-typed"><span id="typed" data-words='["Physiotherapist","Academic Professional","Rehabilitation Innovator","Student Mentor","Preventive Health Advocate"]'>Physiotherapist</span><span class="caret" aria-hidden="true"></span></span>
+          </p>
+          <p class="hero-tagline">Evidence-based rehabilitation, preventive health and innovation-led physiotherapy education — from the clinic to the classroom.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary ripple" href="#contact"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Get in touch</a>
+            <a class="btn btn-glass ripple" href="#interests"><i class="fa-solid fa-flask" aria-hidden="true"></i> Explore research</a>
+            <a class="btn btn-ghost ripple" href="cv.pdf" download="Dr_Priya_Bhardwaj_CV.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
+          </div>
+          <ul class="hero-badges" aria-label="Highlights">
+            <li><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> 4 patents filed</li>
+            <li><i class="fa-solid fa-people-group" aria-hidden="true"></i> IIC Coordinator (former)</li>
+            <li><i class="fa-solid fa-language" aria-hidden="true"></i> 4 languages</li>
+          </ul>
+        </div>
+
+        <figure class="hero-photo">
+          <div class="photo-arch">
+            <img src="profile.jpg" alt="Portrait of Dr. Priya Bhardwaj in a white clinical coat" width="794" height="1020" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="float-chip chip-a glass"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>MPT &middot; Pioneer Physiotherapy College</span></figcaption>
+          <div class="float-chip chip-b glass"><i class="fa-solid fa-lungs" aria-hidden="true"></i><span>Cardiopulmonary &middot; Neuro &middot; Paeds</span></div>
+        </figure>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- ======================= 3.2 ABOUT ======================= -->
+    <section class="section" id="about" data-group="about" data-title="About Me" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <div class="photo-card neu">
+            <img src="profile.jpg" alt="Dr. Priya Bhardwaj" loading="lazy" decoding="async" width="794" height="1020">
+          </div>
+          <div class="about-badge glass"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Vadodara, Gujarat</div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About me</p>
+          <h2 id="aboutTitle">A physiotherapist who teaches, researches and builds.</h2>
+          <p class="reveal">I am a research-driven physiotherapist with a Master&rsquo;s in Community and Preventive Health, now working at Parul University, Vadodara. My clinical grounding spans orthopedics, neurology, cardiopulmonary care, pediatrics, geriatrics and women&rsquo;s health.</p>
+          <p class="reveal">I have taught and mentored large cohorts of physiotherapy and occupational therapy students, coordinated an Institution&rsquo;s Innovation Council, and filed design and utility patents for rehabilitation devices — guided by a commitment to evidence-based practice, preventive rehabilitation and interdisciplinary collaboration.</p>
+          <dl class="facts reveal">
+            <div><dt><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Qualification</dt><dd>MPT — Community &amp; Preventive Health (2023–2025)</dd></div>
+            <div><dt><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Currently</dt><dd>Parul University, Vadodara (since 15 Oct 2026)</dd></div>
+            <div><dt><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Previously</dt><dd>Vivekananda Global University, Jaipur</dd></div>
+            <div><dt><i class="fa-solid fa-language" aria-hidden="true"></i> Languages</dt><dd>English &middot; Hindi &middot; Gujarati &middot; Rajasthani</dd></div>
+          </dl>
+          <div class="btn-row reveal">
+            <a class="btn btn-primary ripple" href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Collaborate with me</a>
+            <a class="btn btn-ghost ripple" href="#resume"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> View résumé</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.3 CAREER SUMMARY ======================= -->
+    <section class="section alt" id="career" data-group="about" data-title="Career Summary" aria-labelledby="careerTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Career summary</p>
+          <h2 id="careerTitle">Clinic, classroom and innovation.</h2>
+          <p class="lead">Dedicated and research-driven, with a strong commitment to evidence-based practice, preventive rehabilitation and interdisciplinary collaboration.</p>
+        </header>
+
+        <ol class="path reveal" aria-label="Career path">
+          <li><b>2018</b><span>Begins Bachelor of Physiotherapy</span></li>
+          <li><b>2022</b><span>Completes BPT; clinical internships begin</span></li>
+          <li><b>2025</b><span>Completes Master of Physiotherapy</span></li>
+          <li><b>Nov 2025</b><span>Faculty &amp; IIC Coordinator, VGU Jaipur</span></li>
+          <li class="now"><b>Oct 2026</b><span>Joins Parul University, Vadodara</span></li>
+        </ol>
+
+        <div class="grid cols-3">
+          <article class="card glass pillar reveal">
+            <span class="icon-well neu"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+            <h3>Clinical expertise</h3>
+            <p>Orthopedics, neurology, cardiopulmonary, pediatrics, geriatrics and women&rsquo;s health, built through rotations across hospitals, ICU/NICU, special schools and community settings.</p>
+          </article>
+          <article class="card glass pillar reveal">
+            <span class="icon-well neu"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
+            <h3>Academic leadership</h3>
+            <p>Lectures to batches of 70–75 students and day-to-day academic support for roughly 350–400, with a focus on clinical mentoring and student engagement.</p>
+          </article>
+          <article class="card glass pillar reveal">
+            <span class="icon-well neu"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+            <h3>Innovation &amp; IP</h3>
+            <p>Four patent applications and one copyright filed for rehabilitation devices and protocols, alongside startup and innovation mentoring through the IIC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.4 EDUCATION TIMELINE ======================= -->
+    <section class="section" id="education" data-group="about" data-title="Education" aria-labelledby="eduTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Education</p>
+          <h2 id="eduTitle">Academic journey</h2>
+        </header>
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">2023 – 2025</span>
+              <h3>Master of Physiotherapy — Community &amp; Preventive Health</h3>
+              <p class="tl-org"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Pioneer Physiotherapy College, Vadodara</p>
+              <p>Thesis: <em>Effect of Backward Walking Training Versus Core Stability Exercise in Desk Job Workers with Non-Specific Chronic Low Back Pain — An Experimental Study.</em></p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">2018 – 2022</span>
+              <h3>Bachelor of Physiotherapy</h3>
+              <p class="tl-org"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Pioneer Physiotherapy College, Vadodara</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">2017 – 2018</span>
+              <h3>Higher Secondary (Class XII)</h3>
+              <p class="tl-org"><i class="fa-solid fa-school" aria-hidden="true"></i> Kokilaben Dhirubhai Ambani Vidyamandir, Jamnagar</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">2015 – 2016</span>
+              <h3>Secondary (Class X)</h3>
+              <p class="tl-org"><i class="fa-solid fa-school" aria-hidden="true"></i> Kokilaben Dhirubhai Ambani Vidyamandir, Jamnagar</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================= 3.5 PROFESSIONAL EXPERIENCE ======================= -->
+    <section class="section alt" id="experience" data-group="experience" data-title="Professional Experience" aria-labelledby="expTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Professional experience</p>
+          <h2 id="expTitle">Where I have worked</h2>
+          <p class="lead">Academic appointments and clinical training, most recent first.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter experience">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="academic" aria-pressed="false">Academic</button>
+          <button class="chip" type="button" data-filter="clinical" aria-pressed="false">Clinical training</button>
+        </div>
+
+        <ol class="timeline" id="expList">
+          <!-- UPDATED: Parul University (current) -->
+          <li class="tl-item reveal" data-type="academic">
+            <span class="tl-dot is-now"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">15 Oct 2026 – Present</span>
+              <h3>Parul University <span class="ph-tag" data-placeholder>Add designation</span></h3>
+              <p class="tl-org"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Vadodara, Gujarat</p>
+              <p>Currently working at Parul University, Vadodara.</p>
+              <p class="muted" data-placeholder>Placeholder: add your designation, department and key responsibilities here.</p>
+            </div>
+          </li>
+          <!-- UPDATED: Vivekananda Global University (ended 16 Sep 2026) -->
+          <li class="tl-item reveal" data-type="academic">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">17 Nov 2025 – 16 Sep 2026</span>
+              <h3>Faculty &amp; IIC Coordinator</h3>
+              <p class="tl-org"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Vivekananda Global University (VGU) &middot; Dept. of Physiotherapy &amp; Occupational Therapy &middot; Jaipur, Rajasthan</p>
+              <ul class="ticks">
+                <li>Served as faculty member contributing to academic delivery in the Physiotherapy and Occupational Therapy department.</li>
+                <li>Delivered lectures to batches of 70–75 students, managing classroom instruction, engagement and academic progress across multiple cohorts.</li>
+                <li>Interacted with and oversaw the academic needs of approximately 350–400 students on a daily basis, ensuring effective communication, mentorship and support.</li>
+                <li>Designated as Institution&rsquo;s Innovation Council (IIC) Coordinator, fostering a culture of innovation and entrepreneurship among students.</li>
+                <li>Faculty Representative at flagship IIC events: <b>Regional Meet, Jaipur</b> (faculty–student collaboration and regional networking); <b>Rajasthan DigiFest × Global Hackathon</b> (Faculty Coordinator of the Medical Team, guiding healthcare innovation proposals); <b>Genesis Next Gen Startup Summit</b> (organisation and mentoring of student-led startup pitches).</li>
+                <li>Conceptualised and conducted internal IIC activities for Physiotherapy and Occupational Therapy students to stimulate entrepreneurial mindset and startup readiness.</li>
+                <li>Core Team Member for the University Convocation — Seating Arrangement Committee.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal" data-type="clinical">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">Jan – Feb 2025</span>
+              <h3>Clinical Extern — Physiotherapy</h3>
+              <p class="tl-org"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Kasturba Medical College &middot; Mangalore, Karnataka</p>
+              <ul class="ticks">
+                <li>Multidisciplinary clinical exposure across neurology, orthopedics, oncology, cardiopulmonary, ICU/NICU and community care settings.</li>
+                <li>Enhanced clinical decision-making and collaborative care through structured rotations under senior clinicians.</li>
+                <li>Served as physiotherapy provider during the Coastal Big Bash League, applying sports rehabilitation and acute injury management skills.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal" data-type="clinical">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">Sep – Oct 2024</span>
+              <h3>Intern — Pediatric &amp; Neuro Rehabilitation</h3>
+              <p class="tl-org"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Disha Special School and Therapy Centre &middot; Vadodara, Gujarat</p>
+              <ul class="ticks">
+                <li>Targeted physiotherapy for children with Autism Spectrum Disorder, ADHD, Down Syndrome and developmental delay.</li>
+                <li>Designed individualised therapy programs integrating sensory play, movement and behavioural techniques.</li>
+                <li>Worked alongside occupational and speech therapists in a multidisciplinary team.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal" data-type="clinical">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">Apr – May 2023</span>
+              <h3>Intern — Neurological Rehabilitation</h3>
+              <p class="tl-org"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Vadodara Institute of Neurological Sciences &middot; Vadodara, Gujarat</p>
+              <ul class="ticks">
+                <li>Managed complex neurological cases including stroke, spinal cord injury and traumatic brain injury in ICU and OPD environments.</li>
+                <li>Adjunct physiotherapy for orthopedic and post-surgical cases; strengthened clinical documentation and interdisciplinary coordination.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal" data-type="clinical">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">Dec 2022 – Mar 2023</span>
+              <h3>Intern — Multispecialty Physiotherapy</h3>
+              <p class="tl-org"><i class="fa-solid fa-hospital" aria-hidden="true"></i> New Life Hospital &middot; Vadodara, Gujarat</p>
+              <ul class="ticks">
+                <li>Managed orthopedic, neurological and pediatric cases including rheumatoid arthritis, post-surgical rehabilitation and cerebral palsy.</li>
+                <li>Developed customised home exercise programs and delivered structured caregiver education for sustained recovery.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal" data-type="clinical">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">Nov – Dec 2022</span>
+              <h3>Intern — Cardiac &amp; Pulmonary Rehabilitation</h3>
+              <p class="tl-org"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Pranayama Lung &amp; Heart Institute &middot; Vadodara, Gujarat</p>
+              <ul class="ticks">
+                <li>Structured rehabilitation for patients with MI, COPD, bronchiectasis and pneumonia.</li>
+                <li>Specialised in airway clearance techniques, breathing re-education and cardiopulmonary exercise training.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal" data-type="clinical">
+            <span class="tl-dot"></span>
+            <div class="tl-card card glass">
+              <span class="tl-date">May – Jun 2020</span>
+              <h3>Community Health Intern</h3>
+              <p class="tl-org"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Dhirubhai Ambani Occupational Health &amp; Welfare Centre &middot; Jamnagar, Gujarat</p>
+              <ul class="ticks">
+                <li>Supported COVID-19 frontline efforts through health screenings and community awareness drives.</li>
+                <li>Promoted preventive health practices and risk communication across industrial and rural populations.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================= 3.6 RESEARCH INTERESTS ======================= -->
+    <section class="section" id="interests" data-group="research" data-title="Research Interests" aria-labelledby="intTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Research interests</p>
+          <h2 id="intTitle">What drives my work</h2>
+        </header>
+        <div class="grid cols-3">
+          <article class="card glass research-card reveal"><span class="icon-well neu"><i class="fa-solid fa-bone" aria-hidden="true"></i></span><h3>Musculoskeletal &amp; neurorehabilitation</h3><p>Restoring movement and function across orthopedic and neurological conditions.</p></article>
+          <article class="card glass research-card reveal"><span class="icon-well neu"><i class="fa-solid fa-children" aria-hidden="true"></i></span><h3>Pediatric &amp; community physiotherapy</h3><p>Developmental rehabilitation and care that reaches people where they live and work.</p></article>
+          <article class="card glass research-card reveal"><span class="icon-well neu"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span><h3>Preventive health &amp; ergonomics</h3><p>Occupational well-being, posture and prevention of work-related pain.</p></article>
+          <article class="card glass research-card reveal"><span class="icon-well neu"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></span><h3>Physiotherapy education</h3><p>Evidence-based teaching and clinical supervision.</p></article>
+          <article class="card glass research-card reveal"><span class="icon-well neu"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><h3>Research methods &amp; writing</h3><p>Research methodology, academic writing and curriculum development.</p></article>
+          <article class="card glass research-card reveal"><span class="icon-well neu"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span><h3>Healthcare innovation</h3><p>Institutional innovation, startup mentorship and entrepreneurship in healthcare.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.7 RESEARCH PUBLICATIONS ======================= -->
+    <section class="section alt" id="publications" data-group="research" data-title="Research Publications" aria-labelledby="pubTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Research publications</p>
+          <h2 id="pubTitle">Publications</h2>
+        </header>
+        <div class="grid cols-2">
+          <article class="card glass pub-card reveal">
+            <div class="pub-top"><span class="tag tag-amber"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Communicated</span><span class="tag">Thesis / Research project</span></div>
+            <h3>Effect of Backward Walking Training Versus Core Stability Exercise in Desk Job Workers with Non-Specific Chronic Low Back Pain — An Experimental Study</h3>
+            <p>A comparative experimental study evaluating improvements in pain, core strength and functional outcomes among desk-based occupational workers.</p>
+          </article>
+          <article class="card glass pub-card is-placeholder reveal" data-placeholder>
+            <div class="pub-top"><span class="ph-tag">Placeholder</span><span class="tag">Journal article</span></div>
+            <h3>Add your next publication here</h3>
+            <p>Title, authors, journal, year, DOI. Duplicate this card for each paper.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.8 BOOKS & BOOK CHAPTERS ======================= -->
+    <section class="section" id="books" data-group="research" data-title="Books &amp; Chapters" aria-labelledby="bookTitle" data-placeholder-section>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Books &amp; book chapters</p>
+          <h2 id="bookTitle">Books &amp; chapters</h2>
+          <p class="lead muted">No books or chapters are listed in the CV yet.</p>
+        </header>
+        <div class="grid cols-2">
+          <article class="card glass pub-card is-placeholder reveal"><div class="pub-top"><span class="ph-tag">Placeholder</span><span class="tag">Book chapter</span></div><h3>Chapter title</h3><p>Book title, editors, publisher, year, ISBN.</p></article>
+          <article class="card glass pub-card is-placeholder reveal"><div class="pub-top"><span class="ph-tag">Placeholder</span><span class="tag">Book</span></div><h3>Book title</h3><p>Publisher, year, ISBN and a one-line description.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.9 PATENTS ======================= -->
+    <section class="section alt" id="patents" data-group="research" data-title="Patents &amp; IP" aria-labelledby="patTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Patents &amp; intellectual property</p>
+          <h2 id="patTitle">Devices and protocols I have filed</h2>
+          <p class="lead">Four patent applications and one copyright diary entry. All are <b>filed</b>; grant status is not claimed.</p>
+        </header>
+        <div class="grid cols-2">
+          <article class="card glass patent-card reveal">
+            <div class="pub-top"><span class="tag tag-teal">Design patent &middot; Filed</span><span class="ref">Ref. 2055-0031 D</span></div>
+            <h3>Handheld Infrared Therapy Device</h3>
+          </article>
+          <article class="card glass patent-card reveal">
+            <div class="pub-top"><span class="tag tag-teal">Design patent &middot; Filed</span><span class="ref">Ref. 2055-0052 D</span></div>
+            <h3>Breath Buddy: A Smart Spirometry Device with Visual Feedback and Cloud Connectivity for Respiratory Healthcare</h3>
+          </article>
+          <article class="card glass patent-card reveal">
+            <div class="pub-top"><span class="tag tag-blue">Utility patent &middot; Filed</span><span class="ref">Ref. 2055-0057</span></div>
+            <h3>Mechanical Respiratory Training Device with Sequential Bistable Airflow Indicator</h3>
+          </article>
+          <article class="card glass patent-card reveal">
+            <div class="pub-top"><span class="tag tag-teal">Design patent &middot; Filed</span><span class="ref">Ref. 2055-0055 D</span></div>
+            <h3>Wearable Fascial Muscle Rehabilitation Device for Post-Surgical Recovery</h3>
+          </article>
+          <article class="card glass patent-card copyright reveal">
+            <div class="pub-top"><span class="tag tag-amber">Copyright</span><span class="ref">Diary no. LD-8672/2026-CO</span></div>
+            <h3>Parkinson&rsquo;s Adaptive Cueing for Engagement and Restoration (PACER Protocol)</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.10 RESEARCH PROJECTS ======================= -->
+    <section class="section" id="projects" data-group="research" data-title="Research Projects" aria-labelledby="projTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Research projects</p>
+          <h2 id="projTitle">Projects</h2>
+        </header>
+        <div class="grid cols-3">
+          <article class="card glass project-card reveal">
+            <div class="project-media"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></div>
+            <span class="tag">Postgraduate thesis</span>
+            <h3>Backward Walking vs Core Stability in Desk-Job Workers</h3>
+            <p>Experimental comparison of two exercise approaches for non-specific chronic low back pain, measuring pain, core strength and function.</p>
+          </article>
+          <article class="card glass project-card is-placeholder reveal" data-placeholder>
+            <div class="project-media"><i class="fa-solid fa-plus" aria-hidden="true"></i></div>
+            <span class="ph-tag">Placeholder</span>
+            <h3>Ongoing project</h3>
+            <p>Describe the aim, role, collaborators and status.</p>
+          </article>
+          <article class="card glass project-card is-placeholder reveal" data-placeholder>
+            <div class="project-media"><i class="fa-solid fa-plus" aria-hidden="true"></i></div>
+            <span class="ph-tag">Placeholder</span>
+            <h3>Collaborative project</h3>
+            <p>Describe the aim, role, collaborators and status.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.11 GRANTS & FUNDING ======================= -->
+    <section class="section alt" id="grants" data-group="research" data-title="Grants &amp; Funding" aria-labelledby="grantTitle" data-placeholder-section>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Grants &amp; funding</p>
+          <h2 id="grantTitle">Grants &amp; funding</h2>
+          <p class="lead muted">No grants are listed in the CV yet.</p>
+        </header>
+        <div class="grid cols-2">
+          <article class="card glass is-placeholder reveal"><span class="ph-tag">Placeholder</span><h3>Funding agency &mdash; Scheme name</h3><p>Role (PI / Co-PI), amount, duration, project title.</p></article>
+          <article class="card glass is-placeholder reveal"><span class="ph-tag">Placeholder</span><h3>Internal / seed grant</h3><p>Role, amount, duration, project title.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.12 AWARDS & HONORS ======================= -->
+    <section class="section" id="awards" data-group="credentials" data-title="Awards &amp; Honors" aria-labelledby="awardTitle" data-placeholder-section>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Awards &amp; honors</p>
+          <h2 id="awardTitle">Awards &amp; honors</h2>
+          <p class="lead muted">No awards are listed in the CV yet.</p>
+        </header>
+        <div class="grid cols-3">
+          <article class="card glass award-card is-placeholder reveal"><i class="fa-solid fa-award" aria-hidden="true"></i><span class="ph-tag">Placeholder</span><h3>Award title</h3><p>Awarding body &middot; Year</p></article>
+          <article class="card glass award-card is-placeholder reveal"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span class="ph-tag">Placeholder</span><h3>Honor or recognition</h3><p>Awarding body &middot; Year</p></article>
+          <article class="card glass award-card is-placeholder reveal"><i class="fa-solid fa-medal" aria-hidden="true"></i><span class="ph-tag">Placeholder</span><h3>Best paper / presentation</h3><p>Event &middot; Year</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.13 CERTIFICATIONS ======================= -->
+    <section class="section alt" id="certifications" data-group="credentials" data-title="Certifications" aria-labelledby="certTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Certifications &amp; specialised training</p>
+          <h2 id="certTitle">Certifications</h2>
+        </header>
+        <div class="grid cols-4">
+          <article class="card glass cert-card reveal"><span class="icon-well neu"><i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i></span><h3>Reflex Release Technique</h3><small class="muted" data-placeholder>Issuer &amp; year — add</small></article>
+          <article class="card glass cert-card reveal"><span class="icon-well neu"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i></span><h3>Cupping Therapy</h3><small class="muted" data-placeholder>Issuer &amp; year — add</small></article>
+          <article class="card glass cert-card reveal"><span class="icon-well neu"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span><h3>IASTM</h3><p>Instrument Assisted Soft Tissue Mobilization</p><small class="muted" data-placeholder>Issuer &amp; year — add</small></article>
+          <article class="card glass cert-card reveal"><span class="icon-well neu"><i class="fa-solid fa-bandage" aria-hidden="true"></i></span><h3>Therapeutic Taping</h3><small class="muted" data-placeholder>Issuer &amp; year — add</small></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.14 FACULTY DEVELOPMENT PROGRAMS ======================= -->
+    <section class="section" id="fdp" data-group="credentials" data-title="Faculty Development Programs" aria-labelledby="fdpTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Faculty development programs</p>
+          <h2 id="fdpTitle">FDPs attended</h2>
+        </header>
+        <article class="card glass feature reveal">
+          <span class="icon-well neu big"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+          <div>
+            <span class="tag tag-teal">Faculty Development Program</span>
+            <h3>Founder Bootcamp</h3>
+            <p class="tl-org"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Hosted by ACIC, Vivekananda Global University, Jaipur</p>
+            <p>An immersive program bringing together educators, innovators and entrepreneurs to exchange insights and experiences, focused on venture building, innovation frameworks and the growing role of academia in shaping entrepreneurial mindsets.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= 3.15 WORKSHOPS, CONFERENCES & SEMINARS ======================= -->
+    <section class="section alt" id="events" data-group="credentials" data-title="Workshops &amp; Conferences" aria-labelledby="evTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Workshops, conferences &amp; seminars</p>
+          <h2 id="evTitle">Events &amp; professional development</h2>
+        </header>
+        <ul class="event-list">
+          <li class="card glass reveal">
+            <span class="event-date"><b>Apr</b>2026</span>
+            <div><h3>Rajasthan Physio Summit</h3><p class="tl-org"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Birla Auditorium, Jaipur</p><p>Attended as faculty representative of VGU; engaged in state-level professional physiotherapy discourse.</p></div>
+          </li>
+          <li class="card glass reveal">
+            <span class="event-date"><b>IIC</b>Event</span>
+            <div><h3>Regional Meet, Jaipur</h3><p>Faculty Representative — facilitated faculty–student collaboration and regional networking. <span class="muted" data-placeholder>Add date.</span></p></div>
+          </li>
+          <li class="card glass reveal">
+            <span class="event-date"><b>IIC</b>Event</span>
+            <div><h3>Rajasthan DigiFest × Global Hackathon</h3><p>Faculty Coordinator of the Medical Team, guiding healthcare innovation proposals. <span class="muted" data-placeholder>Add date.</span></p></div>
+          </li>
+          <li class="card glass reveal">
+            <span class="event-date"><b>IIC</b>Event</span>
+            <div><h3>Genesis Next Gen Startup Summit</h3><p>Supported the organisation and mentoring of student-led startup pitches. <span class="muted" data-placeholder>Add date.</span></p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= 3.16 TEACHING EXPERTISE ======================= -->
+    <section class="section" id="teaching" data-group="teaching" data-title="Teaching Expertise" aria-labelledby="teachTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Teaching expertise</p>
+          <h2 id="teachTitle">Teaching &amp; clinical supervision</h2>
+          <p class="lead">Lectures to batches of 70–75 students in Physiotherapy and Occupational Therapy, with a clinic-to-classroom approach.</p>
+        </header>
+        <div class="grid cols-3">
+          <article class="card glass reveal"><h3><i class="fa-solid fa-bone" aria-hidden="true"></i> Orthopedic physiotherapy</h3></article>
+          <article class="card glass reveal"><h3><i class="fa-solid fa-brain" aria-hidden="true"></i> Neurological physiotherapy</h3></article>
+          <article class="card glass reveal"><h3><i class="fa-solid fa-lungs" aria-hidden="true"></i> Cardiopulmonary physiotherapy</h3></article>
+          <article class="card glass reveal"><h3><i class="fa-solid fa-children" aria-hidden="true"></i> Pediatric physiotherapy</h3></article>
+          <article class="card glass reveal"><h3><i class="fa-solid fa-person-cane" aria-hidden="true"></i> Geriatric &amp; women&rsquo;s health</h3></article>
+          <article class="card glass reveal"><h3><i class="fa-solid fa-microscope" aria-hidden="true"></i> Research methodology &amp; academic writing</h3></article>
+        </div>
+        <p class="muted note reveal" data-placeholder>Placeholder: list the specific subjects / courses you teach at Parul University.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 3.17 TECHNICAL SKILLS ======================= -->
+    <section class="section alt" id="skills" data-group="teaching" data-title="Technical Skills" aria-labelledby="skillTitle">
+      <div class="container skills-grid">
+        <div>
+          <header class="section-head left reveal">
+            <p class="eyebrow">Core competencies</p>
+            <h2 id="skillTitle">Skills</h2>
+            <p class="lead">Bars show <b>indicative</b> self-assessed levels. Adjust the <code>data-level</code> values in the HTML.</p>
+          </header>
+          <ul class="bars">
+            <li class="reveal"><div class="bar-label"><span>Clinical reasoning &amp; case management</span><b>90%</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="Clinical reasoning and case management"><span data-level="90"></span></div></li>
+            <li class="reveal"><div class="bar-label"><span>Patient-centred rehabilitation planning</span><b>90%</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="Patient-centred rehabilitation planning"><span data-level="90"></span></div></li>
+            <li class="reveal"><div class="bar-label"><span>Academic teaching &amp; clinical mentoring</span><b>85%</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-label="Academic teaching and clinical mentoring"><span data-level="85"></span></div></li>
+            <li class="reveal"><div class="bar-label"><span>IIC coordination &amp; event management</span><b>85%</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-label="IIC coordination and event management"><span data-level="85"></span></div></li>
+            <li class="reveal"><div class="bar-label"><span>Research methodology &amp; data analysis</span><b>80%</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-label="Research methodology and data analysis"><span data-level="80"></span></div></li>
+            <li class="reveal"><div class="bar-label"><span>Leadership, teamwork &amp; communication</span><b>90%</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="Leadership, teamwork and communication"><span data-level="90"></span></div></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h3 class="subhead">Clinical techniques</h3>
+          <ul class="chips">
+            <li>Reflex Release Technique</li><li>Cupping Therapy</li><li>IASTM</li><li>Therapeutic Taping</li>
+            <li>Airway clearance techniques</li><li>Breathing re-education</li><li>Cardiopulmonary exercise training</li>
+            <li>Home exercise programs</li><li>Caregiver education</li><li>Sensory-play based therapy</li><li>Sports injury management</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.18 SOFTWARE & TOOLS ======================= -->
+    <section class="section" id="tools" data-group="teaching" data-title="Software &amp; Tools" aria-labelledby="toolTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Software &amp; tools</p>
+          <h2 id="toolTitle">Tools I work with</h2>
+        </header>
+        <div class="grid cols-2">
+          <article class="card glass reveal">
+            <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Clinical tools &amp; modalities</h3>
+            <ul class="chips"><li>IASTM instruments</li><li>Cupping therapy</li><li>Therapeutic tapes</li><li>Breathing &amp; airway-clearance aids</li></ul>
+          </article>
+          <article class="card glass is-placeholder reveal" data-placeholder>
+            <h3><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Software <span class="ph-tag">Placeholder</span></h3>
+            <ul class="chips"><li>Statistical software — add</li><li>Reference manager — add</li><li>Office / LMS tools — add</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.19 MENTORSHIP ======================= -->
+    <section class="section alt" id="mentorship" data-group="teaching" data-title="Mentorship" aria-labelledby="mentTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Student guidance &amp; mentorship</p>
+          <h2 id="mentTitle">Mentoring the next generation</h2>
+        </header>
+        <div class="grid cols-3">
+          <article class="card glass big-stat reveal"><b>70–75</b><span>students per lecture batch</span></article>
+          <article class="card glass big-stat reveal"><b>350–400</b><span>students supported day to day (VGU)</span></article>
+          <article class="card glass big-stat reveal"><b>3</b><span>flagship IIC events represented</span></article>
+        </div>
+        <ul class="ticks wide reveal">
+          <li>Designated IIC Coordinator — fostered a culture of innovation and entrepreneurship among students.</li>
+          <li>Guided healthcare innovation proposals as Faculty Coordinator of the Medical Team at Rajasthan DigiFest × Global Hackathon.</li>
+          <li>Mentored student-led startup pitches at the Genesis Next Gen Startup Summit.</li>
+          <li>Designed and ran internal IIC activities to build startup readiness among Physiotherapy and Occupational Therapy students.</li>
+          <li class="muted" data-placeholder>Placeholder: add dissertations / projects supervised at Parul University.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= 3.20 ACHIEVEMENTS & STATISTICS ======================= -->
+    <section class="section" id="stats" data-group="impact" data-title="Achievements &amp; Statistics" aria-labelledby="statTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Achievements &amp; statistics</p>
+          <h2 id="statTitle">At a glance</h2>
+          <p class="lead">Counts come directly from the CV. A dash marks a metric not in the CV yet.</p>
+        </header>
+        <div class="stats-grid">
+          <div class="stat card glass reveal"><i class="fa-solid fa-file-pen" aria-hidden="true"></i><b><span class="count" data-to="1">0</span></b><span>Publication (communicated)</span></div>
+          <div class="stat card glass reveal is-placeholder" data-placeholder><i class="fa-solid fa-quote-right" aria-hidden="true"></i><b>—</b><span>Citations <em class="ph-tag">add</em></span></div>
+          <div class="stat card glass reveal"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><b><span class="count" data-to="1">0</span></b><span>Research project</span></div>
+          <div class="stat card glass reveal"><i class="fa-solid fa-briefcase-medical" aria-hidden="true"></i><b><span class="count" data-to="8">0</span></b><span>Roles &amp; placements</span></div>
+          <div class="stat card glass reveal is-placeholder" data-placeholder><i class="fa-solid fa-trophy" aria-hidden="true"></i><b>—</b><span>Awards <em class="ph-tag">add</em></span></div>
+          <div class="stat card glass reveal"><i class="fa-solid fa-certificate" aria-hidden="true"></i><b><span class="count" data-to="4">0</span></b><span>Certifications</span></div>
+          <div class="stat card glass reveal is-placeholder" data-placeholder><i class="fa-solid fa-book" aria-hidden="true"></i><b>—</b><span>Books &amp; chapters <em class="ph-tag">add</em></span></div>
+          <div class="stat card glass reveal"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><b><span class="count" data-to="4">0</span></b><span>Conferences &amp; events</span></div>
+          <div class="stat card glass reveal"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><b><span class="count" data-to="4">0</span></b><span>Patents filed <small>(+1 copyright)</small></span></div>
+          <div class="stat card glass reveal"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><b><span class="count" data-to="350" data-suffix="+">0</span></b><span>Students engaged daily</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= GALLERY (lightbox) ======================= -->
+    <section class="section alt" id="gallery" data-group="impact" data-title="Gallery" aria-labelledby="galTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Gallery</p>
+          <h2 id="galTitle">Moments &amp; milestones</h2>
+          <p class="lead muted" data-placeholder>Placeholder tiles — replace gallery-1.svg … gallery-5.svg with your own event photos (keep the same names, or edit the filenames below).</p>
+        </header>
+        <div class="gallery">
+          <button class="g-item reveal" type="button" data-full="profile.jpg" data-caption="Dr. Priya Bhardwaj"><img src="profile.jpg" alt="Dr. Priya Bhardwaj portrait" loading="lazy" decoding="async" width="794" height="1020"><span>Portrait</span></button>
+          <button class="g-item reveal" type="button" data-full="gallery-1.svg" data-caption="Placeholder — event photo 1" data-placeholder><img src="gallery-1.svg" alt="Placeholder for an event photo" loading="lazy" decoding="async" width="800" height="600"><span>Event photo</span></button>
+          <button class="g-item reveal" type="button" data-full="gallery-2.svg" data-caption="Placeholder — classroom photo" data-placeholder><img src="gallery-2.svg" alt="Placeholder for a classroom photo" loading="lazy" decoding="async" width="800" height="600"><span>Classroom</span></button>
+          <button class="g-item reveal" type="button" data-full="gallery-3.svg" data-caption="Placeholder — conference photo" data-placeholder><img src="gallery-3.svg" alt="Placeholder for a conference photo" loading="lazy" decoding="async" width="800" height="600"><span>Conference</span></button>
+          <button class="g-item reveal" type="button" data-full="gallery-4.svg" data-caption="Placeholder — clinic photo" data-placeholder><img src="gallery-4.svg" alt="Placeholder for a clinic photo" loading="lazy" decoding="async" width="800" height="600"><span>Clinic</span></button>
+          <button class="g-item reveal" type="button" data-full="gallery-5.svg" data-caption="Placeholder — innovation event photo" data-placeholder><img src="gallery-5.svg" alt="Placeholder for an innovation event photo" loading="lazy" decoding="async" width="800" height="600"><span>Innovation</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TESTIMONIALS ======================= -->
+    <section class="section" id="testimonials" data-group="impact" data-title="Testimonials" aria-labelledby="testTitle" data-placeholder-section>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Testimonials</p>
+          <h2 id="testTitle">What colleagues &amp; students say</h2>
+          <p class="lead muted">Sample cards only — replace with real, permitted quotes.</p>
+        </header>
+        <div class="grid cols-3">
+          <figure class="card glass quote is-placeholder reveal"><span class="ph-tag">Placeholder</span><blockquote>&ldquo;Add a short testimonial from a colleague, mentor or collaborator.&rdquo;</blockquote><figcaption><b>Name</b><span>Designation, Institution</span></figcaption></figure>
+          <figure class="card glass quote is-placeholder reveal"><span class="ph-tag">Placeholder</span><blockquote>&ldquo;Add a short testimonial from a student you have taught or mentored.&rdquo;</blockquote><figcaption><b>Name</b><span>Programme, Year</span></figcaption></figure>
+          <figure class="card glass quote is-placeholder reveal"><span class="ph-tag">Placeholder</span><blockquote>&ldquo;Add a short testimonial from a research or innovation partner.&rdquo;</blockquote><figcaption><b>Name</b><span>Organisation</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= RESUME DOWNLOAD ======================= -->
+    <section class="section alt" id="resume" data-group="impact" data-title="Résumé" aria-labelledby="resTitle">
+      <div class="container resume-grid">
+        <a class="resume-thumb neu reveal" href="cv.pdf" target="_blank" rel="noopener" aria-label="Open the résumé PDF in a new tab">
+          <img src="resume-thumbnail.png" alt="First page of Dr. Priya Bhardwaj's résumé" loading="lazy" decoding="async" width="595" height="770">
+        </a>
+        <div class="reveal">
+          <p class="eyebrow">Résumé</p>
+          <h2 id="resTitle">Download my full CV</h2>
+          <p class="lead">Updated with my current role at Parul University, Vadodara. Includes education, experience, patents, certifications and conferences.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary ripple" href="cv.pdf" download="Dr_Priya_Bhardwaj_CV.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV (PDF)</a>
+            <a class="btn btn-ghost ripple" href="cv.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Open in new tab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3.21 CONTACT ======================= -->
+    <section class="section" id="contact" data-group="contact" data-title="Contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contactTitle">Let&rsquo;s collaborate</h2>
+          <p class="lead">Research partnerships, speaking invitations, student mentorship or clinical–academic collaboration — I would be glad to hear from you.</p>
+        </header>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-me glass card">
+              <img src="profile.jpg" alt="Dr. Priya Bhardwaj" loading="lazy" decoding="async" width="794" height="1020">
+              <div><b>Dr. Priya Bhardwaj</b><span>Physiotherapist &amp; Academic Professional</span></div>
+            </div>
+            <a class="contact-line card glass" href="mailto:priya.bhardwajaditya@gmail.com"><span class="icon-well neu"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span><small>Email</small>priya.bhardwajaditya@gmail.com</span></a>
+            <a class="contact-line card glass" href="tel:+919106206262"><span class="icon-well neu"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><small>Phone</small>+91 91062 06262</span></a>
+            <div class="contact-line card glass"><span class="icon-well neu"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span><small>Address</small>Parul University, Vadodara, Gujarat, India <em class="muted" data-placeholder>(add department / campus details)</em></span></div>
+          </div>
+
+          <form class="contact-form card glass reveal" id="contactForm" novalidate>
+            <h3>Send a message</h3>
+            <div class="field"><label for="cfName">Your name</label><input id="cfName" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="cfEmail">Your email</label><input id="cfEmail" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="cfSubject">Subject</label><input id="cfSubject" name="subject" type="text"></div>
+            <div class="field"><label for="cfMsg">Message</label><textarea id="cfMsg" name="message" rows="5" required></textarea><span class="err" aria-live="polite"></span></div>
+            <button class="btn btn-primary ripple" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SOCIAL LINKS ======================= -->
+    <section class="section alt" id="social" data-group="contact" data-title="Social &amp; Profiles" aria-labelledby="socialTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Find me online</p>
+          <h2 id="socialTitle">Profiles &amp; social links</h2>
+          <p class="lead muted">Add each URL in <code>SITE_CONFIG.social</code> inside script.js — empty ones appear dimmed.</p>
+        </header>
+        <ul class="social-grid">
+          <li class="reveal"><a class="social card glass" data-social="linkedin" href="#contact"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+          <li class="reveal"><a class="social card glass" data-social="scholar" href="#contact"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a></li>
+          <li class="reveal"><a class="social card glass" data-social="orcid" href="#contact"><i class="fa-brands fa-orcid" aria-hidden="true"></i><span>ORCID</span></a></li>
+          <li class="reveal"><a class="social card glass" data-social="researchgate" href="#contact"><i class="fa-brands fa-researchgate" aria-hidden="true"></i><span>ResearchGate</span></a></li>
+          <li class="reveal"><a class="social card glass" data-social="github" href="#contact"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>
+          <li class="reveal"><a class="social card glass" data-social="scopus" href="#contact"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i><span>Scopus</span></a></li>
+          <li class="reveal"><a class="social card glass" data-social="youtube" href="#contact"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
+          <li class="reveal"><a class="social card glass" data-social="x" href="#contact"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span>X (Twitter)</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= GOOGLE MAPS PLACEHOLDER ======================= -->
+    <section class="section" id="map" data-group="contact" data-title="Location" aria-labelledby="mapTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Location</p>
+          <h2 id="mapTitle">Find me in Vadodara</h2>
+        </header>
+        <div class="map-card card glass reveal" id="mapCard">
+          <div class="map-placeholder">
+            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+            <p><b>Parul University, Vadodara, Gujarat</b><br><span class="muted" data-placeholder>Placeholder map — set SITE_CONFIG.mapQuery in script.js to your exact campus address.</span></p>
+            <div class="btn-row center">
+              <button class="btn btn-primary ripple" type="button" id="mapLoad"><i class="fa-solid fa-play" aria-hidden="true"></i> Load interactive map</button>
+              <a class="btn btn-ghost ripple" id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Parul+University+Vadodara" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Open in Google Maps</a>
+            </div>
+            <p class="tiny muted">The map loads only when you click, so your visit stays private by default.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= 3.22 FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#home"><img src="logo.png" alt="" width="38" height="38"><span class="brand-text">Dr. Priya <b>Bhardwaj</b></span></a>
+        <p class="muted">Physiotherapist &amp; Academic Professional · Parul University, Vadodara.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#patents">Patents</a></li>
+          <li><a href="#resume">Résumé</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="copy">&copy; <span id="year">2026</span> Dr. Priya Bhardwaj. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ======================= 4. FLOATING UI ======================= -->
+  <div class="fab-stack" id="fabStack">
+    <div class="fab-menu" id="fabMenu" hidden>
+      <a class="fab" href="mailto:priya.bhardwajaditya@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      <a class="fab" href="tel:+919106206262" aria-label="Call"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+      <a class="fab" href="https://wa.me/919106206262" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+      <a class="fab" href="cv.pdf" download="Dr_Priya_Bhardwaj_CV.pdf" aria-label="Download CV"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></a>
+    </div>
+    <button class="fab fab-main ripple" id="fabToggle" type="button" aria-expanded="false" aria-controls="fabMenu" aria-label="Quick contact"><i class="fa-solid fa-comments" aria-hidden="true"></i></button>
+    <button class="fab fab-top ripple" id="toTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  </div>
+
+  <!-- All-sections index -->
+  <div class="index-overlay" id="sectionIndex" role="dialog" aria-modal="true" aria-label="All sections" hidden>
+    <div class="index-panel glass">
+      <div class="index-head"><h2>All sections</h2><button class="icon-btn" id="indexClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+      <ul class="index-list" id="indexList"></ul>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">JavaScript is disabled — animations and the theme toggle are unavailable, but all content remains readable.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
